@@ -1,10 +1,10 @@
 FROM alpine:3.25.0 AS builder
 
 RUN apk add --no-cache \
-    lua5.4 \
-    lua5.4-lpeg \
-    luarocks5.4 \
- && luarocks-5.4 install lua-schema
+    lua5.5 \
+    lua5.5-lpeg \
+    luarocks5.5 \
+ && luarocks-5.5 install lua-schema
 
 FROM alpine:3.25.0
 WORKDIR /harness
@@ -16,7 +16,7 @@ RUN apk add --no-cache \
     lua5.5-dkjson@testing \
     lua5.5-lpeg \
     lua5.5-rex-pcre2
-COPY --from=builder /usr/local/share/lua/5.4 /usr/local/share/lua/5.5
+COPY --from=builder /usr/local/share/lua /usr/local/share/lua
 COPY bowtie_schema.lua ./
 
 CMD ["lua5.5", "bowtie_schema.lua"]
